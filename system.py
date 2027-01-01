@@ -41,3 +41,15 @@ print("Clothing discount:", shirt.get_discount() * 100, "%")
 
 print(rice.name, rice.price, rice.quantity)
 print("Groceries discount:", rice.get_discount() * 100, "%")
+
+# Calculate the price after applying the category discount
+def apply_discount(product):
+    discount_amount = product.price * product.get_discount()
+    final_price = product.price - discount_amount
+    return discount_amount, final_price
+
+for item in [phone, shirt, rice]:
+    discount_amount, final_price = apply_discount(item)
+    print("Product:", item.name)
+    print("Discount Amount:", round(discount_amount))
+    print("Price After Discount:", round(final_price))
